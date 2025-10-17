@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio de la carrera</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Imagen superior -->
+    <img src="images/futbol portada.jpg" alt="Futbol" class="top-image">
+
+    <!-- Texto dinámico de la historia -->
+    <p id="storyText"></p>
+
+    <!-- Botones de decisión -->
+    <div class="buttons">
+      <a href="pagina4.html" class="btn">Jugar en Europa</a>
+      <a href="pagina3.html" class="btn">Jugar en Sudamerica</a>
+    </div>
+  </div>
+
+  <script>
+    // Obtener los parámetros de la URL
+    const params = new URLSearchParams(window.location.search);
+
+    // Capturamos nombre y país (el género lo podrías usar después si quieres)
+    const name = params.get("name") || "vi";
+    const country = params.get("country") || "un lugar especial";
+
+    // Personalizar el texto de la historia
+    const storyText = document.getElementById("storyText");
+    storyText.innerHTML = `
+      Hola ${name} . Imagina tu carrera futbolistica en algun equipo grande de europa o sudamerica ${country}.  
+      los equipos que te vieron jugar son muy tentadores y no sabes cual elejir ${country}, tienes una presion grande ya que eres el unico chico de tu club que ficharia por uno de esos equipos,
+      ¿Qué continente elijes?
+    `;
+  </script>
+</body>
+</html>
